@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zamanlayıcı - légénd.com</title>
+  <style>
+    /* =========================================
+       TEMA DEĞİŞKENLERİ (Koyu / Açık Mod)
+       ========================================= */
+    :root {
+      --bg-base: #070b14;
+      --bg-glow-1: rgba(34, 211, 238, 0.16);
+      --bg-glow-2: rgba(99, 102, 241, 0.18);
+      --bg-glow-3: rgba(16, 185, 129, 0.12);
+      --card-bg: rgba(15, 23, 42, 0.62);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --card-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --input-bg: rgba(15, 23, 42, 0.72);
+      --input-border: rgba(148, 163, 184, 0.22);
+      --chip-bg: rgba(30, 41, 59, 0.65);
+      --chip-hover: rgba(51, 65, 85, 0.85);
+      --ring-track: rgba(148, 163, 184, 0.12);
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #6366f1;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --btn-secondary-bg: rgba(51, 65, 85, 0.55);
+      --btn-secondary-hover: rgba(71, 85, 105, 0.75);
+      --toast-bg: rgba(15, 23, 42, 0.92);
+      --toast-border: rgba(34, 211, 238, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f1f5f9;
+      --bg-glow-1: rgba(6, 182, 212, 0.18);
+      --bg-glow-2: rgba(99, 102, 241, 0.15);
+      --bg-glow-3: rgba(16, 185, 129, 0.14);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(15, 23, 42, 0.09);
+      --card-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --input-bg: rgba(248, 250, 252, 0.9);
+      --input-border: rgba(15, 23, 42, 0.14);
+      --chip-bg: rgba(226, 232, 240, 0.75);
+      --chip-hover: rgba(203, 213, 225, 0.9);
+      --ring-track: rgba(15, 23, 42, 0.08);
+      --btn-secondary-bg: rgba(226, 232, 240, 0.8);
+      --btn-secondary-hover: rgba(203, 213, 225, 0.95);
+      --toast-bg: rgba(255, 255, 255, 0.95);
+      --toast-border: rgba(99, 102, 241, 0.35);
+    }
+
+    /* =========================================
+       TEMEL SIFIRLAMA VE ARKA PLAN
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: 1.25rem;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 82% 18%, var(--bg-glow-2), transparent 45%),
+        radial-gradient(circle at 50% 88%, var(--bg-glow-3), transparent 48%);
+      background-attachment: fixed;
+    }
+
+    /* Üst araç çubuğu */
+    .top-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      z-index: 10;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brand-badge:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================
+       ANA GLASSMORPHISM KARTI
+       ========================================= */
+    .timer-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 2rem 1.75rem;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .timer-card.alarm-active {
+      border-color: rgba(244, 63, 94, 0.75);
+      animation: cardPulse 1.15s infinite ease-in-out;
+    }
+
+    @keyframes cardPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35), var(--card-shadow);
+      }
+      50% {
+        box-shadow: 0 0 42px 8px rgba(244, 63, 94, 0.4), var(--card-shadow);
+      }
+    }
+
+    /* =========================================
+       SVG İLERLEME HALKASI & DİJİTAL SAYAÇ
+       ========================================= */
+    .ring-wrapper {
+      position: relative;
+      width: min(310px, 78vw);
+      height: min(310px, 78vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#timerGradient);
+      stroke-width: 10;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
+      transition: stroke-dashoffset 0.35s linear, filter 0.3s ease;
+    }
+
+    .alarm-active .ring-progress {
+      stroke: var(--accent-rose);
+      filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.85));
+    }
+
+    .time-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      pointer-events: none;
+    }
+
+    .status-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .alarm-active .status-label {
+      color: var(--accent-rose);
+      animation: blinkText 0.8s infinite alternate;
+    }
+
+    @keyframes blinkText {
+      from { opacity: 0.65; }
+      to { opacity: 1; }
+    }
+
+    .time-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.15rem, 8.8vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      text-shadow: 0 2px 18px rgba(34, 211, 238, 0.16);
+    }
+
+    .end-time-hint {
+      margin-top: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      min-height: 1.1rem;
+    }
+
+    /* =========================================
+       ANA KONTROL BUTONLARI
+       ========================================= */
+    .controls-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.55);
+      min-width: 140px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(34, 211, 238, 0.55);
+    }
+
+    .btn-primary.paused-mode {
+      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -6px rgba(244, 63, 94, 0.65);
+      min-width: 170px;
+      animation: bounceSoft 1s infinite ease-in-out;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .btn-secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--text-primary);
+      border-color: var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-secondary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       HIZLI SÜRE SEÇİMİ (PRESETS)
+       ========================================= */
+    .presets {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      background: var(--chip-hover);
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       AYARLAR PANELİ (MANUEL SÜRE & SES)
+       ========================================= */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--card-border);
+    }
+
+    .settings-grid {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .manual-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .field input[type="number"] {
+      width: 100%;
+      padding: 0.65rem 0.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input[type="number"]:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+    }
+
+    .sound-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sound-select-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sound-select-wrap label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    select {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-sm {
+      padding: 0.68rem 1rem;
+      font-size: 0.86rem;
+      border-radius: 12px;
+    }
+
+    .toggle-and-share {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Döngü Switch */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      display: inline-block;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--btn-secondary-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: var(--text-primary);
+      border-radius: 50%;
+      transition: 0.25s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      border-color: transparent;
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translate(20px, -50%);
+      background-color: #ffffff;
+    }
+
+    /* Klavye Kısayolu İpucu */
+    .shortcuts-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.2rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.12rem 0.42rem;
+      font-size: 0.72rem;
+      font-family: ui-monospace, monospace;
+      color: var(--text-secondary);
+      background: var(--chip-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 5px;
+    }
+
+    /* =========================================
+       ALT BİLGİ (FOOTER)
+       ========================================= */
+    footer {
+      width: 100%;
+      max-width: 680px;
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* =========================================
+       TOAST BİLDİRİMİ
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--toast-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--toast-border);
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 480px) {
+      .timer-card {
+        padding: 1.5rem 1.15rem;
+        border-radius: 22px;
+        gap: 1.2rem;
+      }
+
+      .controls-row .btn {
+        flex: 1 1 auto;
+        padding: 0.78rem 1rem;
+      }
+
+      .manual-inputs {
+        gap: 0.5rem;
+      }
+
+      .shortcuts-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Çubuk -->
+  <header class="top-bar">
+    <a href="/" class="brand-badge" title="Ana Sayfaya Dön">
+      <span class="brand-dot"></span>
+      <span>légénd.com</span>
+    </a>
+    <div class="top-actions">
+      <button id="fullscreenBtn" class="icon-btn" type="button" title="Tam Ekran" aria-label="Tam Ekran">
+        <svg id="fullscreenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
+      <button id="themeBtn" class="icon-btn" type="button" title="Tema Değiştir" aria-label="Tema Değiştir">
+        <svg id="sunIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Ana Zamanlayıcı Kartı -->
+  <main class="timer-card" id="timerCard">
+    <!-- SVG İlerleme Halkası ve Süre Göstergesi -->
+    <div class="ring-wrapper">
+      <svg class="progress-svg" viewBox="0 0 260 260" aria-hidden="true">
+        <defs>
+          <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="55%" stop-color="#6366f1" />
+            <stop offset="100%" stop-color="#10b981" />
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="130" cy="130" r="118"></circle>
+        <circle id="ringProgress" class="ring-progress" cx="130" cy="130" r="118"></circle>
+      </svg>
+
+      <div class="time-overlay">
+        <div id="statusLabel" class="status-label">Hazır</div>
+        <div id="timeDisplay" class="time-display">00:40:00</div>
+        <div id="endTimeHint" class="end-time-hint"></div>
+      </div>
+    </div>
+
+    <!-- Ana Kontroller -->
+    <div class="controls-row">
+      <button id="startPauseBtn" class="btn btn-primary" type="button">
+        <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="pauseIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+        <span id="startPauseText">Başlat</span>
+      </button>
+
+      <button id="stopAlarmBtn" class="btn btn-danger hidden" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+        </svg>
+        <span>Durdur</span>
+      </button>
+
+      <button id="resetBtn" class="btn btn-secondary" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>Sıfırla</span>
+      </button>
+    </div>
+
+    <!-- Hızlı Seçim Çipleri -->
+    <div class="presets" id="presets">
+      <button class="chip" type="button" data-seconds="300">5 dk</button>
+      <button class="chip" type="button" data-seconds="600">10 dk</button>
+      <button class="chip" type="button" data-seconds="900">15 dk</button>
+      <button class="chip" type="button" data-seconds="1500">25 dk</button>
+      <button class="chip active" type="button" data-seconds="2400">40 dk</button>
+      <button class="chip" type="button" data-seconds="3600">1 sa</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Manuel Süre & Ses Ayarları -->
+    <div class="settings-grid">
+      <div class="manual-inputs">
+        <div class="field">
+          <label for="hoursInput">Saat</label>
+          <input id="hoursInput" type="number" min="0" max="99" value="0" />
+        </div>
+        <div class="field">
+          <label for="minutesInput">Dakika</label>
+          <input id="minutesInput" type="number" min="0" max="59" value="40" />
+        </div>
+        <div class="field">
+          <label for="secondsInput">Saniye</label>
+          <input id="secondsInput" type="number" min="0" max="59" value="0" />
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-select-wrap">
+          <label for="soundSelect">Alarm Sesi</label>
+          <select id="soundSelect">
+            <option value="xylophone">Ksilofon (Xylophone)</option>
+            <option value="beep">Klasik Bip</option>
+            <option value="chime">Dijital Zil</option>
+            <option value="bell">Yumuşak Çan</option>
+          </select>
+        </div>
+        <button id="testSoundBtn" class="btn btn-secondary btn-sm" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Sesi Test Et</span>
+        </button>
+      </div>
+
+      <div class="toggle-and-share">
+        <label class="switch-label" for="loopToggle">
+          <span class="switch">
+            <input id="loopToggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </span>
+          <span>Döngü (Alarmı tekrarla)</span>
+        </label>
+
+        <button id="copyLinkBtn" class="btn btn-secondary btn-sm" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>Linki Kopyala</span>
+        </button>
+      </div>
+
+      <div class="shortcuts-hint">
+        Kısayollar: <kbd>Boşluk</kbd> Başlat / Duraklat &nbsp;•&nbsp; <kbd>R</kbd> Sıfırla
+      </div>
+    </div>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer>
+    <a href="/">← Ana Sayfa</a>
+    <span>légénd.com</span>
+  </footer>
+
+  <!-- Toast Bildirimi -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Link panoya kopyalandı!</div>
+
+  <script>
+    (() => {
+      // =========================================
+      // DOM ELEMANLARI
+      // =========================================
+      const timerCard = document.getElementById("timerCard");
+      const timeDisplay = document.getElementById("timeDisplay");
+      const statusLabel = document.getElementById("statusLabel");
+      const endTimeHint = document.getElementById("endTimeHint");
+      const ringProgress = document.getElementById("ringProgress");
+
+      const startPauseBtn = document.getElementById("startPauseBtn");
+      const startPauseText = document.getElementById("startPauseText");
+      const playIcon = document.getElementById("playIcon");
+      const pauseIcon = document.getElementById("pauseIcon");
+      const stopAlarmBtn = document.getElementById("stopAlarmBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const hoursInput = document.getElementById("hoursInput");
+      const minutesInput = document.getElementById("minutesInput");
+      const secondsInput = document.getElementById("secondsInput");
+      const presetsContainer = document.getElementById("presets");
+
+      const soundSelect = document.getElementById("soundSelect");
+      const testSoundBtn = document.getElementById("testSoundBtn");
+      const loopToggle = document.getElementById("loopToggle");
+      const copyLinkBtn = document.getElementById("copyLinkBtn");
+
+      const themeBtn = document.getElementById("themeBtn");
+      const sunIcon = document.getElementById("sunIcon");
+      const moonIcon = document.getElementById("moonIcon");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+      const toastEl = document.getElementById("toast");
+
+      // =========================================
+      // SABİTLER VE DURUM (STATE)
+      // =========================================
+      const DEFAULT_TITLE = "Zamanlayıcı - légénd.com";
+      const DEFAULT_SECONDS = 2400; // 00:40:00
+      const RING_RADIUS = 118;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+      ringProgress.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+      ringProgress.style.strokeDashoffset = "0";
+
+      let totalSeconds = DEFAULT_SECONDS;
+      let remainingSeconds = DEFAULT_SECONDS;
+      let isRunning = false;
+      let isAlarming = false;
+      let endTimestamp = null;
+      let tickInterval = null;
+      let alarmInterval = null;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      // =========================================
+      // YARDIMCI FONKSİYONLAR
+      // =========================================
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+      }
+
+      function formatHMS(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        return `${pad2(h)}:${pad2(m)}:${pad2(rem)}`;
+      }
+
+      function formatTabTitle(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        return h > 0 ? `${pad2(h)}:${pad2(m)}:${pad2(rem)}` : `${pad2(m)}:${pad2(rem)}`;
+      }
+
+      function parseHMS(hmsStr) {
+        if (!hmsStr || typeof hmsStr !== "string") return null;
+        const parts = hmsStr.trim().split(":").map(Number);
+        if (parts.some((n) => Number.isNaN(n) || n < 0)) return null;
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        if (parts.length === 1) return parts[0];
+        return null;
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      // =========================================
+      // WEB AUDIO API SES SENTEZLEYİCİ
+      // =========================================
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(ctx, freq, startOffset, duration, type = "sine", peakGain = 0.25) {
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      }
+
+      function playSound(soundName) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        switch (soundName) {
+          case "xylophone":
+            // Keyifli yükselen ksilofon melodisi
+            playTone(ctx, 523.25, 0.0, 0.38, "triangle", 0.3);  // C5
+            playTone(ctx, 659.25, 0.14, 0.38, "triangle", 0.28); // E5
+            playTone(ctx, 783.99, 0.28, 0.42, "triangle", 0.28); // G5
+            playTone(ctx, 1046.5, 0.42, 0.72, "sine", 0.32);     // C6
+            break;
+
+          case "beep":
+            // Klasik dijital bip
+            playTone(ctx, 880, 0.0, 0.14, "square", 0.12);
+            playTone(ctx, 880, 0.22, 0.14, "square", 0.12);
+            playTone(ctx, 880, 0.44, 0.22, "square", 0.14);
+            break;
+
+          case "chime":
+            // Dijital zil (iki harmonik nota)
+            playTone(ctx, 987.77, 0.0, 0.55, "sine", 0.22);      // B5
+            playTone(ctx, 1318.51, 0.18, 0.85, "sine", 0.24);    // E6
+            break;
+
+          case "bell":
+            // Yumuşak çan
+            playTone(ctx, 440, 0.0, 1.4, "sine", 0.26);
+            playTone(ctx, 880, 0.0, 0.9, "sine", 0.11);
+            playTone(ctx, 1320, 0.0, 0.55, "sine", 0.05);
+            break;
+
+          default:
+            playTone(ctx, 523.25, 0.0, 0.4, "triangle", 0.26);
+        }
+      }
+
+      // =========================================
+      // URL HASH OKUMA VE GÜNCELLEME
+      // =========================================
+      function readHashParams() {
+        const raw = window.location.hash.replace(/^#/, "");
+        const params = new URLSearchParams(raw);
+
+        const soundParam = params.get("sound");
+        const validSounds = ["xylophone", "beep", "chime", "bell"];
+        const sound = validSounds.includes(soundParam) ? soundParam : "xylophone";
+
+        const loopParam = params.get("loop");
+        const loop = loopParam === null ? true : loopParam === "1";
+
+        const enabledParam = params.get("enabled");
+        const autoStart = enabledParam === "1";
+
+        let seconds = null;
+        if (params.has("seconds")) {
+          const parsed = parseInt(params.get("seconds"), 10);
+          if (!Number.isNaN(parsed) && parsed > 0) seconds = parsed;
+        }
+        if (seconds === null && params.has("countdown")) {
+          const parsedHMS = parseHMS(params.get("countdown"));
+          if (parsedHMS && parsedHMS > 0) seconds = parsedHMS;
+        }
+        if (seconds === null) {
+          seconds = DEFAULT_SECONDS;
+        }
+
+        return { seconds, sound, loop, autoStart };
+      }
+
+      function updateHash(enabledFlag = isRunning ? 1 : 0) {
+        const hms = formatHMS(totalSeconds);
+        const params = new URLSearchParams();
+        params.set("countdown", hms);
+        params.set("enabled", String(enabledFlag));
+        params.set("seconds", String(totalSeconds));
+        params.set("sound", soundSelect.value);
+        params.set("loop", loopToggle.checked ? "1" : "0");
+
+        const newHash = `#${params.toString().replace(/%3A/gi, ":")}`;
+        if (window.location.hash !== newHash) {
+          history.replaceState(null, "", newHash);
+        }
+      }
+
+      // =========================================
+      // EKRAN VE HALKA GÜNCELLEME
+      // =========================================
+      function syncInputsFromTotal() {
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        hoursInput.value = h;
+        minutesInput.value = m;
+        secondsInput.value = s;
+      }
+
+      function highlightActivePreset() {
+        const chips = presetsContainer.querySelectorAll(".chip");
+        chips.forEach((chip) => {
+          const chipSec = parseInt(chip.dataset.seconds, 10);
+          chip.classList.toggle("active", chipSec === totalSeconds);
+        });
+      }
+
+      function updateEndTimeHint() {
+        if (!isRunning || !endTimestamp) {
+          endTimeHint.textContent = "";
+          return;
+        }
+        const finishDate = new Date(endTimestamp);
+        endTimeHint.textContent = `Bitiş: ${pad2(finishDate.getHours())}:${pad2(finishDate.getMinutes())}`;
+      }
+
+      function renderUI() {
+        timeDisplay.textContent = formatHMS(remainingSeconds);
+
+        const ratio = totalSeconds > 0 ? Math.max(0, Math.min(1, remainingSeconds / totalSeconds)) : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - ratio);
+        ringProgress.style.strokeDashoffset = `${offset}`;
+
+        if (isAlarming) {
+          statusLabel.textContent = "Süre Doldu!";
+          document.title = `⏰ Süre Doldu! - Zamanlayıcı`;
+          timerCard.classList.add("alarm-active");
+          startPauseBtn.classList.add("hidden");
+          stopAlarmBtn.classList.remove("hidden");
+        } else {
+          timerCard.classList.remove("alarm-active");
+          startPauseBtn.classList.remove("hidden");
+          stopAlarmBtn.classList.add("hidden");
+
+          if (isRunning) {
+            statusLabel.textContent = "Çalışıyor";
+            startPauseText.textContent = "Duraklat";
+            startPauseBtn.classList.add("paused-mode");
+            playIcon.classList.add("hidden");
+            pauseIcon.classList.remove("hidden");
+            document.title = `${formatTabTitle(remainingSeconds)} - Zamanlayıcı`;
+          } else {
+            statusLabel.textContent = remainingSeconds === totalSeconds ? "Hazır" : "Duraklatıldı";
+            startPauseText.textContent = remainingSeconds < totalSeconds && remainingSeconds > 0 ? "Devam Et" : "Başlat";
+            startPauseBtn.classList.remove("paused-mode");
+            playIcon.classList.remove("hidden");
+            pauseIcon.classList.add("hidden");
+            document.title = DEFAULT_TITLE;
+          }
+        }
+        updateEndTimeHint();
+      }
+
+      // =========================================
+      // ZAMANLAYICI MANTIĞI
+      // =========================================
+      function startTimer() {
+        if (isAlarming) stopAlarm();
+        if (remainingSeconds <= 0) {
+          remainingSeconds = totalSeconds > 0 ? totalSeconds : DEFAULT_SECONDS;
+        }
+        ensureAudioContext();
+        isRunning = true;
+        endTimestamp = Date.now() + remainingSeconds * 1000;
+
+        clearInterval(tickInterval);
+        tickInterval = setInterval(() => {
+          const leftMs = endTimestamp - Date.now();
+          if (leftMs <= 0) {
+            remainingSeconds = 0;
+            clearInterval(tickInterval);
+            tickInterval = null;
+            isRunning = false;
+            triggerAlarm();
+          } else {
+            remainingSeconds = leftMs / 1000;
+            renderUI();
+          }
+        }, 120);
+
+        updateHash(1);
+        renderUI();
+      }
+
+      function pauseTimer() {
+        if (!isRunning) return;
+        const leftMs = endTimestamp - Date.now();
+        remainingSeconds = Math.max(0, leftMs / 1000);
+        clearInterval(tickInterval);
+        tickInterval = null;
+        isRunning = false;
+        endTimestamp = null;
+        updateHash(0);
+        renderUI();
+      }
+
+      function resetTimer() {
+        stopAlarm();
+        clearInterval(tickInterval);
+        tickInterval = null;
+        isRunning = false;
+        endTimestamp = null;
+        remainingSeconds = totalSeconds;
+        updateHash(0);
+        renderUI();
+      }
+
+      function triggerAlarm() {
+        isAlarming = true;
+        renderUI();
+        playSound(soundSelect.value);
+
+        clearInterval(alarmInterval);
+        if (loopToggle.checked) {
+          alarmInterval = setInterval(() => {
+            playSound(soundSelect.value);
+          }, 1900);
+        }
+      }
+
+      function stopAlarm() {
+        isAlarming = false;
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+        if (remainingSeconds === 0) {
+          remainingSeconds = totalSeconds;
+        }
+        updateHash(0);
+        renderUI();
+      }
+
+      function applyNewDuration(sec) {
+        const clamped = Math.max(1, Math.min(99 * 3600 + 59 * 60 + 59, Math.floor(sec)));
+        stopAlarm();
+        clearInterval(tickInterval);
+        tickInterval = null;
+        isRunning = false;
+        endTimestamp = null;
+
+        totalSeconds = clamped;
+        remainingSeconds = clamped;
+        syncInputsFromTotal();
+        highlightActivePreset();
+        updateHash(0);
+        renderUI();
+      }
+
+      // =========================================
+      // OLAY DİNLEYİCİLERİ (EVENTS)
+      // =========================================
+      startPauseBtn.addEventListener("click", () => {
+        if (isRunning) pauseTimer();
+        else startTimer();
+      });
+
+      stopAlarmBtn.addEventListener("click", stopAlarm);
+      resetBtn.addEventListener("click", resetTimer);
+
+      presetsContainer.addEventListener("click", (e) => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        const sec = parseInt(chip.dataset.seconds, 10);
+        if (!Number.isNaN(sec)) applyNewDuration(sec);
+      });
+
+      function handleManualInputChange() {
+        let h = parseInt(hoursInput.value, 10) || 0;
+        let m = parseInt(minutesInput.value, 10) || 0;
+        let s = parseInt(secondsInput.value, 10) || 0;
+
+        h = Math.max(0, Math.min(99, h));
+        m = Math.max(0, Math.min(59, m));
+        s = Math.max(0, Math.min(59, s));
+
+        const total = h * 3600 + m * 60 + s;
+        if (total > 0) {
+          applyNewDuration(total);
+        }
+      }
+
+      hoursInput.addEventListener("change", handleManualInputChange);
+      minutesInput.addEventListener("change", handleManualInputChange);
+      secondsInput.addEventListener("change", handleManualInputChange);
+
+      soundSelect.addEventListener("change", () => {
+        updateHash(isRunning ? 1 : 0);
+      });
+
+      testSoundBtn.addEventListener("click", () => {
+        playSound(soundSelect.value);
+      });
+
+      loopToggle.addEventListener("change", () => {
+        updateHash(isRunning ? 1 : 0);
+      });
+
+      copyLinkBtn.addEventListener("click", () => {
+        updateHash(isRunning ? 1 : 0);
+        const shareUrl = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            showToast("Link panoya kopyalandı!");
+          }).catch(() => fallbackCopy(shareUrl));
+        } else {
+          fallbackCopy(shareUrl);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("Link panoya kopyalandı!");
+        } catch {
+          showToast("Link kopyalanamadı.");
+        }
+        document.body.removeChild(temp);
+      }
+
+      // Klavye kısayolları: Space (Başlat/Duraklat), R (Sıfırla)
+      document.addEventListener("keydown", (e) => {
+        const tag = e.target.tagName.toLowerCase();
+        if (tag === "input" || tag === "select" || tag === "textarea") return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (isAlarming) stopAlarm();
+          else if (isRunning) pauseTimer();
+          else startTimer();
+        } else if (e.key.toLowerCase() === "r") {
+          e.preventDefault();
+          resetTimer();
+        }
+      });
+
+      // Tema değiştirme
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const isLight = theme === "light";
+        sunIcon.classList.toggle("hidden", !isLight);
+        moonIcon.classList.toggle("hidden", isLight);
+        try {
+          localStorage.setItem("legend_timer_theme", theme);
+        } catch {}
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+
+      // Tam ekran
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Hash elle değiştirilirse güncelle
+      window.addEventListener("hashchange", () => {
+        const cfg = readHashParams();
+        totalSeconds = cfg.seconds;
+        remainingSeconds = cfg.seconds;
+        soundSelect.value = cfg.sound;
+        loopToggle.checked = cfg.loop;
+        syncInputsFromTotal();
+        highlightActivePreset();
+        if (cfg.autoStart) startTimer();
+        else renderUI();
+      });
+
+      // =========================================
+      // BAŞLANGIÇ (INIT)
+      // =========================================
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("legend_timer_theme") || "dark";
+      } catch {}
+      applyTheme(savedTheme);
+
+      const initial = readHashParams();
+      totalSeconds = initial.seconds;
+      remainingSeconds = initial.seconds;
+      soundSelect.value = initial.sound;
+      loopToggle.checked = initial.loop;
+
+      syncInputsFromTotal();
+      highlightActivePreset();
+      renderUI();
+
+      if (initial.autoStart) {
+        startTimer();
+      } else {
+        updateHash(0);
+      }
+    })();
+  </script>
+</body>
+</html>
